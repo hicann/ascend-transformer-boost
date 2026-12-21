@@ -522,6 +522,7 @@ function fn_make_run_package()
     sed -i 's|${atb_path}|${atb_path}/latest/atb|g' $OUTPUT_DIR/set_env.sh
 
     chmod +x $OUTPUT_DIR/*
+    [[ -d "$OUTPUT_DIR/$ARCH" ]] && rm -rf "$OUTPUT_DIR/$ARCH"
     makeself_dir=${ASCEND_HOME_PATH}/toolkit/tools/op_project_templates/ascendc/customize/cmake/util/makeself/
     ${makeself_dir}/makeself.sh --header ${makeself_dir}/makeself-header.sh \
        --help-header $CODE_ROOT/scripts/help.info --gzip --complevel 4 --nomd5 --sha256 --chown \
