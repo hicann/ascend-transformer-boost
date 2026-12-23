@@ -44,7 +44,7 @@ jobs:
             ${{ env.obs_path }}/common.sh
           path: ${{ steps.process_checkout.outputs.path }}
       -
-        name: x86_compile_acc
+        name: compile_acc
         identifier: compile
         uses: build-accelerate
         with:
