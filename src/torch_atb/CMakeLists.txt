@@ -13,6 +13,9 @@ project("torch_atb")
 set(CMAKE_CXX_STANDARD 17)
 option(USE_CXX11_ABI "USE_CXX11_ABI" ON)
 
+find_package(Torch REQUIRED CONFIG PATHS "$ENV{PYTORCH_INSTALL_PATH}/share/cmake/Torch" NO_DEFAULT_PATH)
+get_target_property(TORCH_CXX_STANDARD torch CXX_STANDARD)
+
 if(USE_CXX11_ABI)
     add_compile_definitions(_GLIBCXX_USE_CXX11_ABI=1)
 else()
@@ -32,6 +35,7 @@ add_subdirectory(
 
 file(GLOB_RECURSE pybind11_source_files "*.cpp")
 pybind11_add_module(_C ${pybind11_source_files})
+target_compile_features(_C PRIVATE cxx_std_${TORCH_CXX_STANDARD})
 set_target_properties(_C PROPERTIES OUTPUT_NAME "_C" SUFFIX ".so")
 if (CMAKE_CXX_COMPILER_ID MATCHES "Clang|GNU")
     target_compile_options(_C PRIVATE -Wno-odr -Wno-error=odr)

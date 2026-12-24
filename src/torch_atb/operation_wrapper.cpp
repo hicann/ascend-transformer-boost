@@ -296,7 +296,9 @@ void OperationWrapper::Execute()
         ATB_LOG(DEBUG) << "IsTaskQueueEnable";
         at_npu::native::OpCommand cmd;
         cmd.Name(operation_->GetName());
-        cmd.SetCustomHandler([=]() { return operation_->Execute(variantPack_, workspace, workspaceSize_, context); });
+        cmd.SetCustomHandler([this, workspace, context]() {
+            return operation_->Execute(variantPack_, workspace, workspaceSize_, context);
+        });
         cmd.Run();
         return;
     }

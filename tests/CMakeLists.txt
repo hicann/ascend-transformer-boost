@@ -8,6 +8,9 @@
 # See LICENSE in the root of the software repository for the full text of the License.
 #
 
+find_package(Torch REQUIRED CONFIG PATHS "$ENV{PYTORCH_INSTALL_PATH}/share/cmake/Torch" NO_DEFAULT_PATH)
+get_target_property(TORCH_CXX_STANDARD torch CXX_STANDARD)
+
 include_directories(
     $ENV{ASCEND_HOME_PATH}/include
 )
